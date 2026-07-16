@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 0; 
+            padding: 10px; /* Development view ke liye padding */
+        }
+        
+        /* EXACT PVC / ATM CARD DIMENSIONS (8.6cm x 5.4cm) */
+        .card { 
+            width: 86mm; 
+            height: 54mm; 
+            border: 0.5mm solid #1b49aa; 
+            border-radius: 3mm; /* PVC card rounded corners */
+            position: relative; 
+            background: #fff; 
+            box-sizing: border-box; 
+            overflow: hidden; 
+        }
+        
+        /* Header Section */
+        .header { 
+            background: #1b49aa; 
+            color: white; 
+            text-align: center; 
+            height: 12.5mm; 
+            padding: 1mm 12mm; 
+            position: relative; 
+            box-sizing: border-box;
+        }
+        
+        /* Left Logo */
+        .logo-left { 
+            position: absolute; 
+            top: 1.5mm; 
+            left: 2mm; 
+            width: 9.5mm; 
+            height: 9.5mm; 
+            border-radius: 50%; 
+            background: white; 
+            object-fit: contain; 
+        }
+        
+        /* Right Logo  */
+        .logo-right { 
+            position: absolute; 
+            top: 1.5mm; 
+            right: 2mm; 
+            width: 9.5mm; 
+            height: 9.5mm; 
+            border: none; 
+            border-radius: 60%; 
+            background: white; 
+            object-fit: contain; 
+        }
+        
+        /* Header Typography */
+        .header h2 { margin: 0; font-size: 4.5pt; font-weight: bold; padding-top: 0.5mm; }
+        .header p { margin: 0.5px 0; font-size: 3.5pt; }
+        .header span { display: block; font-size: 3pt; color: #e0e0e0; margin-top: 0.5mm; }
+        
+        /* IDENTITY CARD Badge */
+        .badge-box { 
+            position: absolute; 
+            top: 11.5mm; 
+            width: 100%; 
+            text-align: center; 
+            z-index: 10; 
+        }
+        .badge { 
+            background: #d11a2a; 
+            color: white; 
+            padding: 0.5mm 3mm; 
+            border-radius: 1.5mm; 
+            font-weight: bold; 
+            border: 0.5mm solid white; 
+            font-size: 4.5pt; 
+        }
+        
+        /* Main Body Layout (Using table for strict PDF rendering) */
+        .middle-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 3.5mm; 
+        }
+        .middle-table td { vertical-align: top; }
+        
+        /* Photo & QR Strict Squares (20x20mm) */
+        .photo-td { width: 22mm; padding-left: 2mm; padding-top: 1mm; }
+        .photo-td img { width: 19mm; height: 19mm; border: 0.5mm solid #000; object-fit: cover; }
+        
+        .qr-td { width: 22mm; padding-right: 2mm; padding-top: 1mm; text-align: right; }
+        .qr-td img { width: 19mm; height: 19mm; object-fit: contain; }
+        
+        /* Student Details - STRICTLY SINGLE LINE */
+        .info-td { padding: 0 1mm; }
+        .info-table { 
+            width: 100%; 
+            font-size: 4.5pt; /* Readable small font for PVC */
+            line-height: 1.35; 
+            table-layout: fixed; 
+            border-collapse: collapse; 
+        }
+        .info-table th { 
+            text-align: left; 
+            color: #1b49aa; 
+            width: 14.5mm; 
+            white-space: nowrap; 
+        }
+        .info-table td { 
+            color: #000; 
+            font-weight: bold; 
+            white-space: nowrap; /* Forces single line */
+            overflow: hidden; /* Hides extra text */
+            text-overflow: ellipsis; /* Adds '...' if text is too long */
+        }
+        
+        /* Footer Layout */
+        .footer-table { 
+            position: absolute; 
+            bottom: 1.5mm; 
+            width: 100%; 
+            padding: 0 2mm; 
+            border-collapse: collapse; 
+        }
+        .footer-table td { vertical-align: bottom; }
+        
+        .sign-img { height: 4.5mm; background: transparent; object-fit: contain; margin-bottom: 0.5mm; }
+        .sign-text { font-size: 4pt; color: #000; font-weight: bold; }
+        .valid-text { font-size: 3.5pt; color: #555; display: block; margin-top: 0.5mm;}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <img src="{{ data['logo.left'] }}" class="logo-left">
+            <img src="{{ data['logo.right'] }}" class="logo-right">
+            <h2>SAHODRA RAI GOVERNMENT POLYTECHNIC COLLEGE SAGAR (M.P)</h2>
+            <p>(An ISO 9001:2015 Certified Institution)</p>
+            <p>Tel NO.: 07582-360229, Email: prisrgpc.sgr@mp.gov.in</p>
+            <p>Sahodra Rai Govt. Polytechnic College Sagar</p>
+            <span>Ref. No./SRGPC/STUDENT-ID/{{data.current_year}}/{{data.ref_no}} &nbsp; | &nbsp; Date: {{data.created_date}}</span>
+        </div>
+        
+        <div class="badge-box"><span class="badge">IDENTITY CARD</span></div>
+        
+        <table class="middle-table">
+            <tr>
+                <td class="photo-td">
+                    <img src="{{ data.photo }}">
+                </td>
+                
+                <td class="info-td">
+                    <table class="info-table">
+                        <tr><th>Name</th><td>: {{ data.name }}</td></tr>
+                        <tr><th>Father's Name</th><td>: {{ data.father }}</td></tr>
+                        <tr><th>Mother's Name</th><td>: {{ data.mother }}</td></tr>
+                        <tr><th>Enrollment No</th><td>: {{ data.enrollment }}</td></tr>
+                        <tr><th>Branch</th><td>: {{ data.branch }}</td></tr>
+                        <tr><th>Contact No</th><td>: {{ data.contact }}</td></tr>
+                        <tr><th>Email ID</th><td>: {{ data.email }}</td></tr>
+                        <tr><th>Aadhar Card</th><td>: {{ data.adhar }}</td></tr>
+                        <tr><th>Address</th><td>: {{ data.address }}</td></tr>
+                    </table>
+                </td>
+                
+                <td class="qr-td">
+                    <img src="{{ data.qr_code }}">
+                </td>
+            </tr>
+        </table>
+
+        <table class="footer-table">
+            <tr>
+                <td style="width: 40%; text-align: left;">
+                    <img src="{{ data.student_sign }}" class="sign-img"><br>
+                    <span class="sign-text">Student's Signature</span>
+                    <span class="valid-text">Valid up to: {{ data.valid_upto }}</span>
+                </td>
+                
+                <td style="width: 60%; text-align: right;">
+                    <img src="{{ data.auth_sign }}" class="sign-img"><br>
+                    <span class="sign-text">Dr. Y. P. Singh</span><br>
+                    <span class="valid-text">Principal / Authorized Signatory</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
